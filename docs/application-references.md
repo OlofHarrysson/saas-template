@@ -84,7 +84,7 @@ email, PostHog ingestion, hosting, or a new product's usefulness.
 
 When a product reveals a reusable fix, apply the general part to its reference,
 update the lockfile through its package manager if needed, and repeat its checks
-from a fresh export. Record the date, commit and evidence in the project log.
+from a fresh export. Record the date and evidence in the commit message.
 Check official compatibility/security information when upgrading; avoid copying
 the newest product checkout without review. Existing projects keep their own code.
 Use their `template-source.json` to identify potentially affected copies; compare

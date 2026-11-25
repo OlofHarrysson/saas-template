@@ -47,9 +47,9 @@ with the product's context and adapt the selected coding guides and documentatio
 - Keep shared documentation under `docs/`, give each topic one owner and link it
   in the index below. Keep portable collaboration preferences in global personalization.
 
-Search `docs/project-log.md` for relevant history rather than reading it routinely.
-Before recording a meaningful outcome, inspect its newest 120 lines; update the
-active entry or append a dated entry with decisions, validation, failures and follow-up.
+When `docs/project-memory/` exists, read its `current-state.md` first for where the
+project stands. The `project-catchup` skill builds it from T3 chats and git history,
+so agents keep no hand-written log; put decisions and evidence in commit messages.
 
 ## Documentation Index
 
@@ -65,7 +65,7 @@ active entry or append a dated entry with decisions, validation, failures and fo
 - [Testing](docs/testing.md): validation workflow, commands and evidence boundaries.
 - [Design](DESIGN.md): visual direction, styling ownership and review workflow.
 - [Design harness](docs/design-harness.md): development-only fixtures and rendered capture/review workflow.
-- [Project log](docs/project-log.md): historical decisions, validation, failures and follow-up.
+- [Project log](docs/project-log.md): the template's archived history of decisions, validation and failures.
 - [Next.js README](website/README.md): app setup, stack, file map and runtime routing.
 - [Python README](website/backend/README.md): Python workspace setup and commands.
 - [Astro README](references/astro/README.md): Astro setup, checks and reference provenance.
