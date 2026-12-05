@@ -1,7 +1,7 @@
 # Astro reference
 
 Small static website with TypeScript, Tailwind 4, daisyUI's dark theme and optional
-PostHog pageviews. Node 22.19+ is required.
+PostHog pageviews. Node 22.23.4+ is required.
 
 ## Setup
 
@@ -76,8 +76,10 @@ CSS plugin setup and guarded PostHog dynamic import. Replaces the product's them
 domain, deployment metadata and reading/newsletter events with neutral defaults.
 No CMS, content, secrets, admin routes or deployment account is copied.
 
-Astro was advanced from the source's 7.2.4 to patched 7.2.8 because of
-[GHSA-26w7-cxv4-gfx2](https://github.com/advisories/GHSA-26w7-cxv4-gfx2).
+Astro was advanced from the source's 7.2.4 to 7.4.14 because of
+[GHSA-26w7-cxv4-gfx2](https://github.com/advisories/GHSA-26w7-cxv4-gfx2),
+[GHSA-98hj-9722-w3j8](https://github.com/advisories/GHSA-98hj-9722-w3j8) and
+[GHSA-mpr7-6m5w-76rw](https://github.com/advisories/GHSA-mpr7-6m5w-76rw).
 This is now a maintained reference, not an automatically synced copy of the product.
 The package lock owns exact versions. `template-source.json` in an exported
 project records which template revision supplied the app. Run the checks above
