@@ -82,7 +82,8 @@ credentials or Vercel environment variables. Check those once on a preview.
 
 ## Versions
 
-The package lock owns exact versions. `@astrojs/vercel` stays on 11.x until 12
-has had time to settle. `npm audit` reports advisories in build-time tooling only
+The package lock owns exact versions. Updates take the newest same-major
+release that is at least two weeks old, unless a security advisory needs a newer
+one; `@astrojs/vercel` stays on 11.x until 12 meets that bar. `npm audit` reports advisories in build-time tooling only
 (`drizzle-kit`'s bundled esbuild, and `tar`/`path-to-regexp` in the Vercel
 adapter's bundler); none ships in the deployed function.
