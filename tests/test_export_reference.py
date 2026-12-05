@@ -20,25 +20,31 @@ class ExportTests(unittest.TestCase):
             def git(*args):
                 return subprocess.check_output(["git", *args], cwd=root)
             git("init", "-q")
-            for path in exporter.REFERENCES.values():
-                folder = root / path[0]
-                folder.mkdir(parents=True, exist_ok=True)
-                (folder / "example.txt").write_text("committed")
+            for sources, _ in exporter.REFERENCES.values():
+                for source in sources:
+                    folder = root / source
+                    folder.mkdir(parents=True, exist_ok=True)
+                    (folder / "example.txt").write_text("committed")
+            (root / "references/astro/base.txt").write_text("base")
+            (root / "references/astro-accounts/example.txt").write_text("accounts layer")
             git("add", ".")
             git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "fixture")
             old_root = exporter.ROOT
             exporter.ROOT = root
             try:
-                for stack, (source, target) in exporter.REFERENCES.items():
-                    (root / source / "example.txt").write_text("uncommitted")
-                    (root / source / ".env").write_text("PRIVATE=value")
+                for stack, (sources, target) in exporter.REFERENCES.items():
+                    for source in sources:
+                        (root / source / "example.txt").write_text("uncommitted")
+                        (root / source / ".env").write_text("PRIVATE=value")
                     destination = Path(tmp) / stack
                     exporter.export_reference(stack, destination)
-                    self.assertEqual((destination / target / "example.txt").read_text(), "committed")
+                    expected = "accounts layer" if stack == "astro-accounts" else "committed"
+                    self.assertEqual((destination / target / "example.txt").read_text(), expected)
                     self.assertFalse((destination / target / ".env").exists())
                     self.assertEqual(json.loads((destination / "template-source.json").read_text())["commit"], git("rev-parse", "HEAD").decode().strip())
                     with self.assertRaises(ValueError):
                         exporter.export_reference(stack, destination)
+                self.assertEqual((Path(tmp) / "astro-accounts/website/base.txt").read_text(), "base")
                 git("add", "website/.env")
                 git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "bad fixture")
                 rejected = Path(tmp) / "rejected"

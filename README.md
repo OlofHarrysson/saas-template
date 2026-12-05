@@ -8,8 +8,9 @@ Astro and Python. Choose documentation and application independently.
 - [Application references](docs/application-references.md): choose, export, verify and maintain a starting point.
 - [Initialize Project skill](/Users/olof/git/codex-config/skills/custom/initialize-project/SKILL.md): canonical setup workflow, maintained in codex-config.
 - [Project status](docs/project-status.md): current outcome, milestone, and next checkpoint.
-- App setup: [Next.js](website/README.md), [Astro](references/astro/README.md),
-  or [Python](website/backend/README.md).
+- App setup: [Astro](references/astro/README.md),
+  [Astro accounts](references/astro-accounts/ACCOUNTS.md),
+  [Next.js](website/README.md) or [Python](website/backend/README.md).
 
 [AGENTS.md](AGENTS.md) owns the complete documentation map and contributor
 instructions. Read relevant current documents first; search the

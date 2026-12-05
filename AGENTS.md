@@ -3,7 +3,7 @@
 ## Active Project Context
 
 - This repository is Olof's reusable SaaS template: a documentation foundation
-  plus maintained Next.js, Astro and Python application references.
+  plus maintained Astro, Astro accounts, Next.js and Python application references.
 - Keep project setup fast and the references reusable. Preserve optional
   boilerplate unless removal is requested or an implementation conflict requires it.
 - `docs/project-vision.md` and `docs/user-stories.md` contain starter material;
@@ -30,9 +30,10 @@ and [application catalogue](docs/application-references.md) for setup decisions,
 stack selection, exports and documentation adaptation. Documentation and application
 selection are independent; existing projects receive only opted-in pieces.
 
-The references have separate responsibilities. Next.js includes optional auth,
-analytics and Python/Vercel plumbing; Astro is a smaller website reference;
-Python supports APIs, scripts and data work independently. Apply only the chosen
+The references have separate responsibilities. Astro is the default website
+reference; Astro accounts layers Better Auth, Drizzle and Turso sign-in over it.
+Next.js includes Auth.js on Neon, analytics and Python/Vercel plumbing for projects
+that need it; Python supports APIs, scripts and data work independently. Apply only the chosen
 stack's instructions when initializing a project. Replace this template context
 with the product's context and adapt the selected coding guides and documentation links.
 
@@ -69,3 +70,4 @@ so agents keep no hand-written log; put decisions and evidence in commit message
 - [Next.js README](website/README.md): app setup, stack, file map and runtime routing.
 - [Python README](website/backend/README.md): Python workspace setup and commands.
 - [Astro README](references/astro/README.md): Astro setup, checks and reference provenance.
+- [Astro accounts](references/astro-accounts/ACCOUNTS.md): sign-in, per-person data, Turso setup and checks for the accounts layer.

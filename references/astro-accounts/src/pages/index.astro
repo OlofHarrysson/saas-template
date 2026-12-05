@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../site-config';
+---
+<Layout>
+  <main class="mx-auto max-w-2xl px-6 py-20">
+    <h1 class="text-4xl font-bold">{siteConfig.name} starts here</h1>
+    <p class="mt-5 text-lg">Replace this page with the first useful thing your project does.</p>
+    <p class="mt-8">
+      <a class="btn btn-primary mb-3 mr-3" href="/account">Your account</a>
+      <a class="btn btn-ghost mb-3" href="/about">About this project</a>
+    </p>
+  </main>
+</Layout>

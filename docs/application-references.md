@@ -7,11 +7,12 @@ owns runnable application references. Documentation remains plain Markdown in `d
 
 ## Choose a starting point
 
-For a new website or web app, Olof chooses **Next.js or Astro** unless the
-conversation already establishes the choice. Ask before exporting or scaffolding;
-the examples below support a recommendation, not an automatic selection. Existing
-projects keep their stack unless a migration is requested. Documentation-only
-work needs no application decision.
+New websites and web apps default to **Astro**. When people need to sign in or
+save their own data, use `astro-accounts`: Better Auth (Google and emailed link),
+Drizzle and Turso. Next.js remains available when a project needs its React
+application model; ask before choosing it over the default. Existing projects
+keep their stack unless a migration is requested. Documentation-only work needs
+no application decision.
 
 Mac desktop and menu bar apps default to **Electron**, with **Tailwind, daisyUI
 and a development-only design harness**. This is an agreed stack preference;
@@ -24,8 +25,9 @@ Explicit user choices take precedence over all defaults.
 
 | Reference | Maintained source | Included | Typical fit |
 | --- | --- | --- | --- |
-| `nextjs` | [`website/`](../website/README.md) | Existing React/Next.js app, Tailwind/daisyUI, PostHog proxy, auth and optional Python/Vercel plumbing | An interactive web application benefits from the existing full starter |
-| `astro` | [`references/astro/`](../references/astro/README.md) | Small static site, Tailwind/daisyUI and optional PostHog pageviews | A content or marketing website needs a small starting point |
+| `nextjs` | [`website/`](../website/README.md) | Existing React/Next.js app, Tailwind/daisyUI, PostHog proxy, Auth.js on Neon and optional Python/Vercel plumbing | A project that specifically needs Next.js |
+| `astro` | [`references/astro/`](../references/astro/README.md) | Small static site, Tailwind/daisyUI and optional PostHog pageviews | The default for websites without sign-in |
+| `astro-accounts` | `astro` plus [`references/astro-accounts/`](../references/astro-accounts/ACCOUNTS.md) | Everything in `astro`, plus Better Auth sign-in with Google or an emailed link, Drizzle over Turso, a per-person settings example and Vercel server routes | The default when people sign in or save their own data |
 | `python` | [`website/backend/`](../website/backend/README.md) | Existing uv workspace, typed settings/models, script helpers, cache and optional FastAPI | Scripts, analysis or a Python service, independently of JavaScript |
 
 The Next.js reference intentionally preserves its existing optional backend; it
@@ -44,11 +46,15 @@ Run from this repository with Python 3.12+ (stdlib only):
 
 ```sh
 python3 scripts/export-reference.py astro /Users/olof/git/my-project
-# Or: nextjs / python. A destination must not already exist.
+# Or: astro-accounts / nextjs / python. A destination must not already exist.
 ```
 
 Exports `website/` for Next.js/Astro and `python/` for Python, plus
-`template-source.json` containing the exact template commit and source path.
+`template-source.json` containing the exact template commit and source paths.
+`astro-accounts` layers its folder over `references/astro`, so its files add to
+or replace the base files; keep shared files such as the layout and footer in the
+base only. Its `package.json`, lock, Astro config, Playwright config and home page
+replace the base versions, so update both when the base changes.
 No Git history, planning docs, package installation, GitHub repository or Codex task
 is created. The skill adds the selected documentation and initializes Git afterward.
 App READMEs are setup references; honor an explicit request to omit those too.
@@ -71,6 +77,11 @@ project. Create real project repositories directly under `/Users/olof/git/`.
   actual PostHog pageview payload through the proxy path, intercepted locally.
 - Astro: the [reference README](../references/astro/README.md) owns check/build,
   desktop/mobile render and analytics gating tests. No live analytics credentials.
+- Astro accounts: `npm ci`, `npm run check`, `npm run build`, `npm test` from an
+  exported `astro-accounts`. Tests sign in through an emailed link caught by a
+  local Resend stand-in against a fresh SQLite file; see
+  [ACCOUNTS.md](../references/astro-accounts/ACCOUNTS.md). No live provider
+  credentials.
 - Python: `uv sync --locked`, `uv run python -m unittest discover -s tests`,
   `make lint`, and the example command in its README, from exported `python/`.
   No database or running server is needed for scripts.

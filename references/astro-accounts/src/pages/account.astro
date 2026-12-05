@@ -1,0 +1,41 @@
+---
+import { eq } from 'drizzle-orm';
+import Layout from '../layouts/Layout.astro';
+import { db } from '../db/client';
+import { userSettings } from '../db/schema';
+
+export const prerender = false;
+const { user } = Astro.locals;
+if (!user) return Astro.redirect('/sign-in');
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const displayName = String(form.get('displayName') ?? '').trim().slice(0, 80) || null;
+  await db.insert(userSettings).values({ userId: user.id, displayName })
+    .onConflictDoUpdate({ target: userSettings.userId, set: { displayName } });
+  return Astro.redirect('/account?saved', 303);
+}
+
+const settings = await db.query.userSettings.findFirst({ where: eq(userSettings.userId, user.id) });
+---
+<Layout title="Your account">
+  <main class="mx-auto max-w-sm px-6 py-20">
+    <h1 class="text-3xl font-bold">Your account</h1>
+    <p class="mt-3 break-words opacity-80">Signed in as {user.email}</p>
+    <form method="post" class="mt-8">
+      <label class="mb-2 block text-sm" for="displayName">Display name</label>
+      <input id="displayName" name="displayName" maxlength="80" value={settings?.displayName ?? ''} class="input w-full" />
+      <button class="btn btn-primary mt-3 w-full">Save</button>
+      {Astro.url.searchParams.has('saved') && <p role="status" class="mt-3">Saved.</p>}
+    </form>
+    <button id="sign-out" type="button" class="btn btn-ghost mt-10 w-full">Sign out</button>
+  </main>
+</Layout>
+<script>
+  import { authClient } from '../lib/auth-client';
+
+  document.querySelector('#sign-out')!.addEventListener('click', async () => {
+    await authClient.signOut();
+    location.assign('/');
+  });
+</script>

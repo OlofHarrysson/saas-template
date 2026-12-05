@@ -19,6 +19,8 @@ Adapt `src/pages/index.astro` and `about.astro` for the product's content,
 `src/layouts/Layout.astro` for the shared page shell and metadata, and
 `src/styles/global.css` for styling. `astro.config.mjs` owns the build configuration.
 This reference has no auth, Python service or sitemap generator configured.
+For sign-in and per-person data, export `astro-accounts` instead; it layers
+[`references/astro-accounts/`](../astro-accounts/ACCOUNTS.md) over this folder.
 
 Use Terminal Manager for interactive `npm run dev` sessions. The npm scripts opt
 out of Astro's automatic agent background mode so Terminal Manager and Playwright
