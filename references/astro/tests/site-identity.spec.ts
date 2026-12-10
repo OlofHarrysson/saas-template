@@ -24,7 +24,7 @@ test('homepage identifies this product and host', async ({ page }) => {
 });
 
 test('pages keep their own canonical and social URLs', async ({ page }) => {
-  for (const path of ['/', '/about/']) {
+  for (const path of ['/', '/about']) {
     await page.goto(`${path}?ref=identity-check`);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${origin}${path}`);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${origin}${path}`);
