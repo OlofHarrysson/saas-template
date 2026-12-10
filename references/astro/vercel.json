@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/improve-now/static/:path*", "destination": "https://eu-assets.i.posthog.com/static/:path*" },
-    { "source": "/improve-now/:path*", "destination": "https://eu.i.posthog.com/:path*" }
+    { "source": "/improve-now/static/(.*)", "destination": "https://eu-assets.i.posthog.com/static/$1" },
+    { "source": "/improve-now/(.*)", "destination": "https://eu.i.posthog.com/$1" }
   ]
 }
