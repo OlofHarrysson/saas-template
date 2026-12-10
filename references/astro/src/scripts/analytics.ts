@@ -6,7 +6,7 @@ if (import.meta.env.PROD && PUBLIC_ANALYTICS_ENABLED && posthogKey) {
   const optOutNow = new URLSearchParams(window.location.search).get('analytics') === 'off';
   void import('posthog-js').then(({ default: posthog }) => {
     posthog.init(posthogKey, {
-      api_host: 'https://eu.i.posthog.com',
+      api_host: '/improve-now', // Proxied through vercel.json so ad blockers don't drop events
       ui_host: 'https://eu.posthog.com',
       defaults: '2026-06-25',
       capture_pageview: !optOutNow,

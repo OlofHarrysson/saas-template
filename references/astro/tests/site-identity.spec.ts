@@ -4,7 +4,7 @@ import { siteConfig } from '../src/site-config';
 const origin = `https://${siteConfig.domain}`;
 
 test.beforeEach(async ({ page }) => {
-  await page.route(/https:\/\/[^/]*posthog\.com\//, route =>
+  await page.route(/\/improve-now\/|https:\/\/[^/]*posthog\.com\//, route =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
 });
 

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { gunzipSync } from 'node:zlib';
 
 test.beforeEach(async ({ page }) => {
-  await page.route(/https:\/\/[^/]*posthog\.com\//, route =>
+  await page.route(/\/improve-now\/|https:\/\/[^/]*posthog\.com\//, route =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
 });
 
@@ -25,7 +25,7 @@ test('analytics obeys deployment gate and sends actual pageview payloads', async
     Object.defineProperty(navigator, 'webdriver', { get: () => false });
     Object.defineProperty(navigator, 'userAgentData', { get: () => undefined });
   });
-  await page.route(/https:\/\/[^/]*posthog\.com\//, async route => {
+  await page.route(/\/improve-now\/|https:\/\/[^/]*posthog\.com\//, async route => {
     requests.push(route.request().url());
     const request = route.request();
     const body = request.postDataBuffer();
@@ -57,7 +57,7 @@ test('founder opt-out survives navigation and preserves other URL parameters', a
     Object.defineProperty(navigator, 'webdriver', { get: () => false });
     Object.defineProperty(navigator, 'userAgentData', { get: () => undefined });
   });
-  await page.route(/https:\/\/[^/]*posthog\.com\//, async route => {
+  await page.route(/\/improve-now\/|https:\/\/[^/]*posthog\.com\//, async route => {
     if (/\/(e|s)\//.test(new URL(route.request().url()).pathname)) captures.push(route.request().url());
     await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
   });

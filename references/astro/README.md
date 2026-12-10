@@ -55,7 +55,10 @@ and subdomains. Google chooses the final displayed name:
 
 Copy `.env.template` to `.env` when configuring a deployment. Analytics requires
 a production build, a public project key and `PUBLIC_ANALYTICS_ENABLED=true`.
-Development and default preview builds stay quiet. `?analytics=off` suppresses
+Development and default preview builds stay quiet. The SDK sends to
+`/improve-now`, which `vercel.json` rewrites to PostHog's EU hosts, so ad
+blockers that block posthog.com don't drop events. Other hosts need the same
+rewrite. `?analytics=off` suppresses
 initialization for that page load; it is not a persistent consent system.
 Only automatic pageviews are enabled. Recording and autocapture are disabled.
 Consent requirements and product events must be decided in the new project.
