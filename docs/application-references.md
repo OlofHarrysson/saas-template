@@ -26,7 +26,7 @@ Explicit user choices take precedence over all defaults.
 | Reference | Maintained source | Included | Typical fit |
 | --- | --- | --- | --- |
 | `nextjs` | [`website/`](../website/README.md) | Existing React/Next.js app, Tailwind/daisyUI, PostHog proxy, Auth.js on Neon and optional Python/Vercel plumbing | A project that specifically needs Next.js |
-| `astro` | [`references/astro/`](../references/astro/README.md) | Small static site, Tailwind/daisyUI and optional PostHog pageviews | The default for websites without sign-in |
+| `astro` | [`references/astro/`](../references/astro/README.md) | Small static site, Tailwind/daisyUI and optional PostHog pageviews through a proxy | The default for websites without sign-in |
 | `astro-accounts` | `astro` plus [`references/astro-accounts/`](../references/astro-accounts/ACCOUNTS.md) | Everything in `astro`, plus Better Auth sign-in with Google or an emailed link, Drizzle over Turso, a per-person settings example and Vercel server routes | The default when people sign in or save their own data |
 | `python` | [`website/backend/`](../website/backend/README.md) | Existing uv workspace, typed settings/models, script helpers, cache and optional FastAPI | Scripts, analysis or a Python service, independently of JavaScript |
 
