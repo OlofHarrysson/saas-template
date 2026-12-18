@@ -18,10 +18,20 @@ Mac desktop and menu bar apps default to **Electron**, with **Tailwind, daisyUI
 and a development-only design harness**. This is an agreed stack preference;
 a tested Electron reference is still deferred.
 
-Standalone backend APIs, scripts, data science and custom ML default to **Python
-with uv**. Python can accompany a web or desktop app when useful. Calling an
-external AI API alone does not require another runtime or a separate service.
-Explicit user choices take precedence over all defaults.
+Server logic defaults to **TypeScript**, in the app that owns the data. Pages
+that save their own data use a form POST or Astro Actions, as `astro-accounts`
+does. A few routes for outside callers, such as a webhook, a mobile app or a CLI,
+are plain Astro endpoints. When the API is a product surface of its own, with
+many routes, shared sign-in checks and rate limits, or published docs, use
+**Hono**: mounted at `/api` in the Astro app so it shares the database and
+sign-in, or on its own when there is no website. No Hono reference is maintained
+yet; add a tested one with the first project that needs it.
+
+Scripts, data science and custom ML default to **Python with uv**. A Python
+service fits an API whose core work needs Python's libraries, and can accompany
+a web or desktop app. Calling an external AI API alone does not require another
+runtime or a separate service. Explicit user choices take precedence over all
+defaults.
 
 | Reference | Maintained source | Included | Typical fit |
 | --- | --- | --- | --- |
