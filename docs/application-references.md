@@ -5,33 +5,55 @@ Use this catalogue with the canonical
 The skill owns project setup decisions and documentation adaptation. This repository
 owns runnable application references. Documentation remains plain Markdown in `docs/`.
 
-## Choose a starting point
+## Stack choices
 
-New websites and web apps default to **Astro**. When people need to sign in or
-save their own data, use `astro-accounts`: Better Auth (Google and emailed link),
-Drizzle and Turso. Next.js remains available when a project needs its React
-application model; ask before choosing it over the default. Existing projects
-keep their stack unless a migration is requested. Documentation-only work needs
-no application decision.
+Each row is one decision a project makes. **Preferred** is the pick unless Olof
+says otherwise. **Alternative** says when to leave it. **Tested code** names the
+reference that already contains it, so it is copied instead of rewritten. A row
+without tested code is a preference only: build it in the project, then move the
+general part back here.
 
-Mac desktop and menu bar apps default to **Electron**, with **Tailwind, daisyUI
-and a development-only design harness**. This is an agreed stack preference;
-a tested Electron reference is still deferred.
+| Decision | Preferred | Alternative, and when | Tested code |
+| --- | --- | --- | --- |
+| Website or web app | Astro | Next.js, when the same pages must be public, highly interactive and personalised at once, or a needed library assumes it | `astro`, `nextjs` |
+| App-like signed-in area: an editor, a canvas, a live dashboard | A React app inside Astro, fed by the API | Next.js | None for the React app; `nextjs` |
+| Sign-in | Better Auth, with Google and an emailed link | Auth.js, only as part of the Next.js reference | `astro-accounts`; `nextjs` |
+| Database | Turso (SQLite) with Drizzle | Postgres on Neon, when the project needs Postgres features | `astro-accounts`; `nextjs` uses Neon |
+| Saving data from the app's own pages | Form POST or Astro Actions | None | `astro-accounts` |
+| API for outside callers: a mobile app, a CLI, webhooks, other developers | TypeScript in the app that owns the data. Plain Astro endpoints for a few routes; Hono once the API is a product surface with many routes, shared sign-in checks and rate limits, or published docs | A Python service, when the API's core work needs Python's libraries | None for Hono; `python` has optional FastAPI |
+| Scripts, data science, custom ML | Python with uv | None | `python` |
+| Email | Resend | None | `astro-accounts` |
+| Analytics | PostHog through a first-party proxy | None | `astro`, `nextjs` |
+| Styling | Tailwind with daisyUI | None | `astro`, `nextjs` |
+| Hosting | Vercel | None | `astro`, `astro-accounts`, `nextjs` |
+| Payments | No pick yet; earlier products use Stripe | Decide with the first product that charges | None |
+| Mac desktop or menu bar app | Electron, with Tailwind, daisyUI and a development-only design harness | None | None |
 
-Server logic defaults to **TypeScript**, in the app that owns the data. Pages
-that save their own data use a form POST or Astro Actions, as `astro-accounts`
-does. A few routes for outside callers, such as a webhook, a mobile app or a CLI,
-are plain Astro endpoints. When the API is a product surface of its own, with
-many routes, shared sign-in checks and rate limits, or published docs, use
-**Hono**: mounted at `/api` in the Astro app so it shares the database and
-sign-in, or on its own when there is no website. No Hono reference is maintained
-yet; add a tested one with the first project that needs it.
+Existing projects keep their stack unless a migration is requested.
+Documentation-only work needs no application decision. Calling an external AI
+API alone does not require another runtime or a separate service. Explicit user
+choices take precedence over every row.
 
-Scripts, data science and custom ML default to **Python with uv**. A Python
-service fits an API whose core work needs Python's libraries, and can accompany
-a web or desktop app. Calling an external AI API alone does not require another
-runtime or a separate service. Explicit user choices take precedence over all
-defaults.
+### A React app inside Astro, or Next.js
+
+Both serve a product whose signed-in part is a real application. The React app
+inside Astro is the preferred candidate and has no tested code yet; settle it
+with a small trial in the first product that needs it.
+
+In the Astro setup, Astro serves the public pages, one Astro route hands
+everything under a path such as `/app` to a React app that runs in the browser
+(`client:only="react"`), and that app gets its data from the API.
+
+| | React app inside Astro | Next.js |
+| --- | --- | --- |
+| Public pages | Light by default | React on every page |
+| Signed-in pages | Rendered in the browser; a brief loading state while data arrives | Can be rendered on the server with the person's data already in them |
+| Built by hand | Navigation, data loading and the sign-in guard inside the app | Mostly built in |
+| Parts to understand | Pages, app and API, with clear borders | One framework with more rules: server and client components, caching |
+| API for other callers | The app already runs on it | Added separately |
+| Fit with the rest of this table | Same sign-in, database and hosting | The reference uses Auth.js on Neon, a second stack to maintain |
+
+## Tested references
 
 | Reference | Maintained source | Included | Typical fit |
 | --- | --- | --- | --- |

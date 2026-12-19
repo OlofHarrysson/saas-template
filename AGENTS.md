@@ -59,7 +59,7 @@ so agents keep no hand-written log; put decisions and evidence in commit message
 - [Project vision](docs/project-vision.md): planning template for purpose, audience, MVP and risks.
 - [Project status](docs/project-status.md): current outcome, milestone, uncertainty and next checkpoint.
 - [User stories](docs/user-stories.md): user/operator outcomes, acceptance criteria and evidence.
-- [Application references](docs/application-references.md): stack selection, exports, provenance and maintenance.
+- [Application references](docs/application-references.md): preferred stack choices with alternatives, tested references, exports, provenance and maintenance.
 - [Coding conventions](docs/coding-conventions.md): shared implementation preferences and language-guide selection.
 - [Python conventions](docs/coding-conventions-python.md): Python style, models, configuration and resources.
 - [TypeScript conventions](docs/coding-conventions-typescript.md): TypeScript style and frontend preferences.
