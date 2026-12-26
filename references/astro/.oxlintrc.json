@@ -26,6 +26,7 @@
     "typescript/switch-exhaustiveness-check": ["error", { "considerDefaultExhaustiveForUnions": true }]
   },
   "overrides": [
+    { "files": ["**/*.astro"], "rules": { "typescript/no-non-null-assertion": "off" } },
     {
       "files": ["**/*.js", "**/*.mjs", "**/*.cjs", "**/tests/**", "**/*.test.*", "**/*.spec.*"],
       "rules": {

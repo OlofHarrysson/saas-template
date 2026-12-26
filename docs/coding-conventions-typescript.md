@@ -46,6 +46,7 @@ unless the repository already has a pre-commit hook.
 - Fix a finding instead of silencing it. When a rule is wrong for one line, use
   `// oxlint-disable-next-line <rule> -- <reason>`.
 - Do not use `any`, `!` or an empty `catch`. Handle the missing case or throw.
+  `!` is allowed in `.astro` files, where page scripts look up their own markup.
 - Parse data from outside the app with Zod: API responses, forms, webhooks,
   `JSON.parse`. A type annotation does not check what arrives.
 - Write scripts as `.ts` and run them with `node script.ts`. Plain JavaScript files

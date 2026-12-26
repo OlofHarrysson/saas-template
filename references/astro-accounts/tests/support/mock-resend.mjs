@@ -2,7 +2,7 @@
 import { createServer } from 'node:http';
 
 const sent = [];
-createServer(async (request, response) => {
+async function handle(request, response) {
   if (request.method === 'POST' && request.url === '/emails') {
     let body = '';
     for await (const chunk of request) body += chunk;
@@ -13,4 +13,5 @@ createServer(async (request, response) => {
   } else {
     response.writeHead(404).end();
   }
-}).listen(Number(process.env.PORT), '127.0.0.1');
+}
+createServer((request, response) => void handle(request, response)).listen(Number(process.env.PORT), '127.0.0.1');
