@@ -5,7 +5,8 @@
     "dev": "ASTRO_DEV_BACKGROUND=0 astro dev",
     "build": "astro build",
     "preview": "ASTRO_PREVIEW_BACKGROUND=0 astro preview",
-    "check": "astro check",
+    "check": "astro check && oxlint",
+    "prepare": "sh githooks/install.sh",
     "test": "playwright test",
     "auth:schema": "auth generate --config auth-schema.config.ts --output src/db/auth-schema.ts --adapter drizzle --dialect sqlite -y",
     "db:generate": "drizzle-kit generate",
@@ -34,6 +35,8 @@
     "@types/node": "22.20.5",
     "auth": "1.7.27",
     "drizzle-kit": "0.31.11",
-    "typescript": "5.9.3"
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "6.0.3"
   }
 }

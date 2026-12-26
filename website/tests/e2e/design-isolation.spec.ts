@@ -6,7 +6,7 @@ test("review routes are unavailable in production", { tag: "@US-003" }, async ({
     ["/internal/style-guide", "Theme colors"],
     ["/internal/fixtures/route-state?state=empty", "Nothing here yet"],
     ["/internal/fixtures/route-state?state=error", "We could not load this item"],
-  ]) {
+  ] as const) {
     const response = await request.get(path);
     expect(response.status()).toBe(404);
     expect((await response.text()).includes(content), `${path} must not serialize fixture content`).toBe(false);

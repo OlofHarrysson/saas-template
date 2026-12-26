@@ -23,7 +23,7 @@ test('PostHog emits a pageview through the proxy path', async ({ page }) => {
   await page.route(/https:\/\/[^/]*posthog\.com\//, route => route.fulfill({ status: 200, body: '{}' }));
   await page.goto('/');
   await expect.poll(() => events.filter(e => e.event === '$pageview').length).toBe(1);
-  expect(events[0].properties.$current_url).toContain('127.0.0.1');
+  expect(events[0]?.properties.$current_url).toContain('127.0.0.1');
 });
 
 

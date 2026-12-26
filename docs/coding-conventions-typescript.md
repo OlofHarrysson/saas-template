@@ -5,7 +5,7 @@ preferences below apply when the selected application uses that framework.
 
 ## TypeScript
 
-- Keep TypeScript strict mode enabled.
+- Keep TypeScript strict mode and `noUncheckedIndexedAccess` enabled.
 - Use `camelCase` for functions and variables, and `PascalCase` for classes
   and React components.
 - Keep frontend organization shallow (one level of grouping); avoid deep nesting.
@@ -35,8 +35,25 @@ preferences below apply when the selected application uses that framework.
 
 ## Tooling
 
-The Next.js reference uses Biome for frontend linting. Formatting and import
-organization are intentionally disabled unless the project explicitly opts in.
-The Astro reference uses `astro check`; it does not currently configure Biome.
-Use the selected application's configuration and README for commands:
-[Next.js](../website/README.md) or [Astro](../references/astro/README.md).
+`npm run check` is the one command for types and lint in every web reference. It
+runs the type checker (`astro check`, or `tsc` for Next.js) and then Oxlint. A
+commit check in `githooks/pre-commit` runs Oxlint on the committed files only, so
+another agent's unfinished work does not block a commit. `npm install` turns it on
+unless the repository already has a pre-commit hook.
+
+- The rules live in `.oxlintrc.json` and are the same in both references; Next.js
+  adds the React, Next.js and accessibility plugins.
+- Fix a finding instead of silencing it. When a rule is wrong for one line, use
+  `// oxlint-disable-next-line <rule> -- <reason>`.
+- Do not use `any`, `!` or an empty `catch`. Handle the missing case or throw.
+- Parse data from outside the app with Zod: API responses, forms, webhooks,
+  `JSON.parse`. A type annotation does not check what arrives.
+- Write scripts as `.ts` and run them with `node script.ts`. Plain JavaScript files
+  are not type-checked.
+- Keep asynchronous logic in `.ts` files. Oxlint's type-aware rules do not reach
+  `.astro` files yet, so a missing `await` there goes unnoticed.
+- Formatting is not enforced.
+
+An existing project with many findings can set the noisy rules to `warn` and
+`maxWarnings` to the current count. Lower the number as findings get fixed; never
+raise it.

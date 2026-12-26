@@ -42,7 +42,7 @@ test('analytics obeys deployment gate and sends actual pageview payloads', async
   await page.goto('/');
   if (mode === 'enabled') {
     await expect.poll(() => events.filter(e => e.event === '$pageview').length).toBe(1);
-    expect(events[0].properties.$current_url).toContain('127.0.0.1');
+    expect(events[0]?.properties.$current_url).toContain('127.0.0.1');
   } else {
     await page.waitForTimeout(1500);
     expect(requests).toEqual([]);

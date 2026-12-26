@@ -24,6 +24,9 @@ general part back here.
 | Scripts, data science, custom ML | Python with uv | None | `python` |
 | Email | Resend | None | `astro-accounts` |
 | Analytics | PostHog through a first-party proxy | None | `astro`, `nextjs` |
+| Type and lint checks | TypeScript 6 in strict mode with `noUncheckedIndexedAccess`, and Oxlint with type-aware rules, run by `npm run check` and on each commit | TypeScript 7 once `astro check` or its successor supports it | `astro`, `astro-accounts`, `nextjs` |
+| Checking outside data: API responses, forms, webhooks | Zod | None | None |
+| JavaScript scripts | TypeScript files run directly with `node script.ts` | `.mjs`, only when a tool requires it | None |
 | Styling | Tailwind with daisyUI | None | `astro`, `nextjs` |
 | Hosting | Vercel | None | `astro`, `astro-accounts`, `nextjs` |
 | Payments | No pick yet; earlier products use Stripe | Decide with the first product that charges | None |
@@ -104,7 +107,7 @@ project. Create real project repositories directly under `/Users/olof/git/`.
 
 ## Validate before calling a reference ready
 
-- Next.js: `npm ci`, `npm run lint`, `npm run test:e2e`, `npm run test:reference`
+- Next.js: `npm ci`, `npm run check`, `npm run test:e2e`, `npm run test:reference`
   from the exported `website/`. The latter builds with a fake key and checks an
   actual PostHog pageview payload through the proxy path, intercepted locally.
 - Astro: the [reference README](../references/astro/README.md) owns check/build,

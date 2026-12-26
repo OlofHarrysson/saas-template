@@ -7,7 +7,7 @@ Default behavior: keep optional boilerplate in place and ignore unused parts unl
 
 - Next.js 16 + React 19 + TypeScript (strict)
 - Tailwind CSS 4 + daisyUI 5 CSS-first theme setup
-- Biome for frontend linting
+- Oxlint with type-aware rules, run together with TypeScript by `npm run check`
 - Playwright smoke tests for core public flows
 - Development-only style guide, component fixtures, and desktop/mobile visual captures
 - Auth.js v5 (beta) with Google OAuth + Resend magic-link login
@@ -93,7 +93,7 @@ Run from `website/` after installing dependencies:
 
 ```bash
 npm run playwright:install  # Install the test browser once
-npm run lint
+npm run check               # TypeScript and Oxlint
 npm run test:e2e            # Builds and tests with a temporary production server
 npm run test:reference      # Checks a PostHog pageview with intercepted requests
 npm run design:capture     # Captures desktop/mobile views with a temporary dev server

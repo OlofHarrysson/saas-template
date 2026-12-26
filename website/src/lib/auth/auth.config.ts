@@ -10,17 +10,17 @@ export const authConfig = (): NextAuthConfig => {
 
   return {
     debug: process.env.NODE_ENV === "development",
-    adapter: NeonAdapter(pool as any),
+    adapter: NeonAdapter(pool),
     session: {
       strategy: "database",
     },
     providers: [
       Google({
-        clientId: process.env.GOOGLE_CLIENT_ID!,
-        clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+        clientId: process.env.GOOGLE_CLIENT_ID,
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET,
       }),
       Resend({
-        from: process.env.AUTH_RESEND_FROM!,
+        from: process.env.AUTH_RESEND_FROM,
       }),
     ],
     pages: {

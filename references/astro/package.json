@@ -5,7 +5,8 @@
     "dev": "ASTRO_DEV_BACKGROUND=0 astro dev",
     "build": "astro build",
     "preview": "ASTRO_PREVIEW_BACKGROUND=0 astro preview",
-    "check": "astro check",
+    "check": "astro check && oxlint",
+    "prepare": "sh githooks/install.sh",
     "test": "playwright test"
   },
   "type": "module",
@@ -24,6 +25,8 @@
     "@astrojs/check": "0.9.12",
     "@playwright/test": "1.65.1",
     "@types/node": "22.20.5",
-    "typescript": "5.9.3"
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "6.0.3"
   }
 }

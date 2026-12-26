@@ -17,6 +17,18 @@ repos:
     language: system
     pass_filenames: false
     files: ^website/backend/(pyproject\.toml|uv\.lock|uv\.toml)$
+  - id: website-check
+    name: lint and type-check the Next.js reference
+    entry: website/githooks/pre-commit
+    language: system
+    pass_filenames: false
+    files: ^website/.*\.(ts|tsx|js|mjs)$
+  - id: astro-check
+    name: lint and type-check the Astro reference
+    entry: references/astro/githooks/pre-commit
+    language: system
+    pass_filenames: false
+    files: ^references/astro/.*\.(ts|js|mjs|astro)$
   - id: ruff-check
     name: ruff check
     entry: uv --project website/backend run ruff check --no-cache --config website/backend/pyproject.toml

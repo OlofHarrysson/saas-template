@@ -1,0 +1,7 @@
+#!/bin/sh
+# Lints and type-checks the files in this commit. `npm run check` covers the whole project.
+cd "$(dirname "$0")/.." || exit 1
+files=$(git diff --cached --name-only --relative --diff-filter=ACMR -- '*.ts' '*.tsx' '*.js' '*.mjs' '*.astro')
+[ -z "$files" ] && exit 0
+git diff --cached --name-only --relative --diff-filter=ACMR -z -- '*.ts' '*.tsx' '*.js' '*.mjs' '*.astro' |
+  xargs -0 node_modules/.bin/oxlint --type-check --no-error-on-unmatched-pattern
