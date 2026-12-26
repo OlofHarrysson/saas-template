@@ -10,6 +10,7 @@ Astro and Python. Choose documentation and application independently.
 - [Project status](docs/project-status.md): current outcome, milestone, and next checkpoint.
 - App setup: [Astro](references/astro/README.md),
   [Astro accounts](references/astro-accounts/ACCOUNTS.md),
+  [Astro app](references/astro-app/APP.md),
   [Next.js](website/README.md) or [Python](website/backend/README.md).
 
 [AGENTS.md](AGENTS.md) owns the complete documentation map and contributor

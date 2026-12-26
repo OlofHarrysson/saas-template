@@ -41,8 +41,9 @@ commit check in `githooks/pre-commit` runs Oxlint on the committed files only, s
 another agent's unfinished work does not block a commit. `npm install` turns it on
 unless the repository already has a pre-commit hook.
 
-- The rules live in `.oxlintrc.json` and are the same in both references; Next.js
-  adds the React, Next.js and accessibility plugins.
+- The rules live in `.oxlintrc.json` and are the same in every reference.
+  `astro-app` adds the React and accessibility plugins and the rules of hooks;
+  Next.js adds the React, Next.js and accessibility plugins.
 - Fix a finding instead of silencing it. When a rule is wrong for one line, use
   `// oxlint-disable-next-line <rule> -- <reason>`.
 - Do not use `any`, `!` or an empty `catch`. Handle the missing case or throw.

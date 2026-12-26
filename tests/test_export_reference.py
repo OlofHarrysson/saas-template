@@ -27,6 +27,7 @@ class ExportTests(unittest.TestCase):
                     (folder / "example.txt").write_text("committed")
             (root / "references/astro/base.txt").write_text("base")
             (root / "references/astro-accounts/example.txt").write_text("accounts layer")
+            (root / "references/astro-app/example.txt").write_text("app layer")
             git("add", ".")
             git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "fixture")
             old_root = exporter.ROOT
@@ -38,7 +39,7 @@ class ExportTests(unittest.TestCase):
                         (root / source / ".env").write_text("PRIVATE=value")
                     destination = Path(tmp) / stack
                     exporter.export_reference(stack, destination)
-                    expected = "accounts layer" if stack == "astro-accounts" else "committed"
+                    expected = {"astro-accounts": "accounts layer", "astro-app": "app layer"}.get(stack, "committed")
                     self.assertEqual((destination / target / "example.txt").read_text(), expected)
                     self.assertFalse((destination / target / ".env").exists())
                     self.assertEqual(json.loads((destination / "template-source.json").read_text())["commit"], git("rev-parse", "HEAD").decode().strip())

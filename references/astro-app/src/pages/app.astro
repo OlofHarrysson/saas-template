@@ -1,0 +1,12 @@
+---
+import { App } from '../app/App';
+import Layout from '../layouts/Layout.astro';
+
+export const prerender = false;
+if (!Astro.locals.user) return Astro.redirect('/sign-in');
+---
+<Layout title="App">
+  <main class="mx-auto max-w-sm px-6 py-20">
+    <App client:only="react"><p slot="fallback">Loading…</p></App>
+  </main>
+</Layout>

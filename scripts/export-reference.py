@@ -13,6 +13,7 @@ REFERENCES = {
     "nextjs": (("website",), "website"),
     "astro": (("references/astro",), "website"),
     "astro-accounts": (("references/astro", "references/astro-accounts"), "website"),
+    "astro-app": (("references/astro", "references/astro-accounts", "references/astro-app"), "website"),
     "python": (("website/backend",), "python"),
 }
 
