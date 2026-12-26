@@ -6,7 +6,7 @@
     "build": "astro build",
     "preview": "ASTRO_PREVIEW_BACKGROUND=0 astro preview",
     "check": "astro check && oxlint",
-    "prepare": "sh githooks/install.sh",
+    "prepare": "[ ! -f githooks/install.sh ] || sh githooks/install.sh",
     "test": "playwright test",
     "auth:schema": "auth generate --config auth-schema.config.ts --output src/db/auth-schema.ts --adapter drizzle --dialect sqlite -y",
     "db:generate": "drizzle-kit generate",

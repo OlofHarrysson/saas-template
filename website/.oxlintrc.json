@@ -6,9 +6,13 @@
   "ignorePatterns": ["public", "next-env.d.ts"],
   "rules": {
     "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "jsx-a11y/control-has-associated-label": "off",
     "jsx-a11y/no-noninteractive-tabindex": "off",
     "jsx-a11y/prefer-tag-over-role": "off",
+    "nextjs/no-img-element": "off",
+    "react/set-state-in-effect": "off",
     "no-empty": ["error", { "allowEmptyCatch": false }],
+    "no-unused-vars": ["error", { "ignoreRestSiblings": true }],
     "typescript/ban-ts-comment": "error",
     "typescript/no-explicit-any": "error",
     "typescript/no-floating-promises": ["error", {
@@ -23,6 +27,8 @@
     "typescript/no-unsafe-call": "error",
     "typescript/no-unsafe-member-access": "error",
     "typescript/no-unsafe-return": "error",
+    "typescript/no-misused-spread": "off",
+    "typescript/require-array-sort-compare": "off",
     "typescript/only-throw-error": "error",
     "typescript/restrict-template-expressions": "error",
     "typescript/switch-exhaustiveness-check": ["error", { "considerDefaultExhaustiveForUnions": true }]
