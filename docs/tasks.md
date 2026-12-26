@@ -11,3 +11,4 @@ Open work for this repository, most important first within each section. The `ta
 ## Later
 
 - 2026-12-26 [agent] Turn on noUncheckedIndexedAccess in emoji-worms, ai-girlfriend-content, madebyolof and bluesky-wrapped. Why: It flags 45, 107, 261 and 490 places there, so it needs its own pass.
+- 2026-12-26 [Olof] Deploy the untouched astro-app starter to a Vercel preview as the first step of the first project that uses it, and check sign-in, saving and that the database driver loads. Why: It is only tested locally, and a missing database binary would break sign-in on the first deploy.
