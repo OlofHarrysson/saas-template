@@ -58,7 +58,10 @@ a production build, a public project key and `PUBLIC_ANALYTICS_ENABLED=true`.
 Development and default preview builds stay quiet. The SDK sends to
 `/improve-now`, which `vercel.json` rewrites to PostHog's EU hosts, so ad
 blockers that block posthog.com don't drop events. Other hosts need the same
-rewrite. `?analytics=off` suppresses
+rewrite. `src/scripts/analytics.ts` overrides a few PostHog defaults, such as the
+address events go to; each has a comment saying why and when to look again.
+Products that count their own steps can trust them only while events use that
+address, so keep the test for it. `?analytics=off` suppresses
 initialization for that page load; it is not a persistent consent system.
 Only automatic pageviews are enabled. Recording and autocapture are disabled.
 Consent requirements and product events must be decided in the new project.

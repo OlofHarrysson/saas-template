@@ -138,6 +138,9 @@ server on port 3007 first; this command does not start or stop it.
 - Client PostHog bootstrap: `src/instrumentation-client.ts`
 - Server PostHog helper: `src/lib/posthog/posthog-server.ts`
 - Proxy rewrites for PostHog: `next.config.ts` (`/improve-now/*`)
+- PostHog defaults we override, such as the address events go to: comments in
+  `src/instrumentation-client.ts` say why and when to look again. The reference
+  test checks that every event uses that address.
 - A non-empty `NEXT_PUBLIC_POSTHOG_KEY` initializes the client in development too.
   Keep it blank for local checks. The reference test supplies a fake key and
   intercepts its requests; Astro has different analytics gating.
